@@ -37,6 +37,13 @@ import {
   getStabMod,
 } from './util';
 
+// Special Order (Mega Tatsugiri, Reg M-D): Sp. Atk +1 on switch-in, like Showdown's implementation.
+function checkSpecialOrder(source: Pokemon) {
+  if (source.hasAbility('Special Order')) {
+    source.boosts.spa = Math.min(6, source.boosts.spa + 1);
+  }
+}
+
 export function calculateChampions(
   gen: Generation,
   attacker: Pokemon,
@@ -61,6 +68,8 @@ export function calculateChampions(
 
   checkIntimidate(gen, attacker, defender);
   checkIntimidate(gen, defender, attacker);
+  checkSpecialOrder(attacker);
+  checkSpecialOrder(defender);
 
   if (move.named('Meteor Beam', 'Electro Shot')) {
     attacker.boosts.spa += attacker.hasAbility('Contrary') ? -1 : 1;
