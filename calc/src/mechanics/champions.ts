@@ -750,6 +750,14 @@ export function calculateBPModsChampions(
     desc.attackerAbility = attacker.ability;
   }
 
+  // pokemoem: Regulation M-D(2026-12-02) — 챔피언스 독폭주는 1.5배가 아니라 2배
+  // (serebii pokedex-champions: "As of Pokémon Champions, this boost is an increase of 100%")
+  if (attacker.hasAbility('Toxic Boost') &&
+    attacker.hasStatus('psn', 'tox') && move.category === 'Physical') {
+    bpMods.push(8192);
+    desc.attackerAbility = attacker.ability;
+  }
+
   if (field.attackerSide.isCharge && move.hasType('Electric')) {
     bpMods.push(8192);
     desc.isCharge = true;
