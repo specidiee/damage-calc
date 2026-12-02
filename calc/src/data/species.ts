@@ -10871,6 +10871,9 @@ const CHAMPIONS_LIST = [
 const CHAMPIONS_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
   'Floette-Eternal': {otherFormes: ['Floette-Mega']},
   'Floette-Mega': {baseSpecies: 'Floette-Eternal'},
+  // Reg M-D: Champions' Ash-Greninja (Battle Bond) never transforms — same base stats as Greninja.
+  // Pokemoem's dex calls this forme 'Greninja-Ash', so its numbers match 'Greninja-Bond' here.
+  'Greninja-Ash': {bs: {at: 95, sa: 103, sp: 122}},
 };
 
 const CHAMPIONS: {[name: string]: SpeciesData} = extend(
