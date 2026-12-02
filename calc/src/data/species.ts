@@ -10305,7 +10305,7 @@ const ZA_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     types: ['Fire', 'Steel'],
     bs: {hp: 91, at: 120, df: 106, sa: 175, sd: 141, sp: 67},
     weightkg: 570.0,
-    abilities: {0: 'Flash Fire'},
+    abilities: {0: 'Water Compaction'},
     baseSpecies: 'Heatran',
   },
   'Lucario-Mega-Z': {
@@ -10429,21 +10429,21 @@ const ZA_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     types: ['Dragon', 'Water'],
     bs: {hp: 68, at: 65, df: 90, sa: 135, sd: 125, sp: 92},
     weightkg: 24,
-    abilities: {0: 'Commander'},
+    abilities: {0: 'Special Order'},
     baseSpecies: 'Tatsugiri',
   },
   'Tatsugiri-Droopy-Mega': {
     types: ['Dragon', 'Water'],
     bs: {hp: 68, at: 65, df: 90, sa: 135, sd: 125, sp: 92},
     weightkg: 24,
-    abilities: {0: 'Commander'},
+    abilities: {0: 'Special Order'},
     baseSpecies: 'Tatsugiri',
   },
   'Tatsugiri-Stretchy-Mega': {
     types: ['Dragon', 'Water'],
     bs: {hp: 68, at: 65, df: 90, sa: 135, sd: 125, sp: 92},
     weightkg: 24,
-    abilities: {0: 'Commander'},
+    abilities: {0: 'Special Order'},
     baseSpecies: 'Tatsugiri',
   },
   'Victreebel-Mega': {
