@@ -715,6 +715,19 @@ const CHAMPIONS = [
   'Wise Glasses',
   'Yache Berry',
   'Zoom Lens',
+  // pokemoem: Regulation M-D(2026-12-02) 신규 도구
+  'Adrenaline Orb',
+  'Assault Vest',
+  'Choice Band',
+  'Choice Specs',
+  'Flame Orb',
+  'Heatranite',
+  'Latiasite',
+  'Latiosite',
+  'Mirror Herb',
+  'Tatsugirinite',
+  'Toxic Orb',
+  'Weakness Policy',
 ].sort();
 
 const BERRIES: {[berry: string]: {t: I.TypeName; p: number}} = {
