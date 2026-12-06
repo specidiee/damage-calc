@@ -915,7 +915,12 @@ export function calculateAtModsChampions(
 ) {
   const atMods = [];
 
-  if (
+  // pokemoem: Regulation M-D(2026-12-02) 신규 — 레지기가스 슬로스타트(처음 5턴 물리 공격 절반).
+  // 9세대 경로(gen789.ts)와 같은 처리. abilityOn 일 때만(계산기에서 켰을 때)
+  if (attacker.hasAbility('Slow Start') && attacker.abilityOn && move.category === 'Physical') {
+    atMods.push(2048);
+    desc.attackerAbility = attacker.ability;
+  } else if (
     (attacker.hasAbility('Solar Power') &&
      field.hasWeather('Sun') &&
      move.category === 'Special')) {
@@ -949,6 +954,14 @@ export function calculateAtModsChampions(
     desc.attackerAbility = attacker.ability;
   } else if (attacker.hasAbility('Stakeout') && attacker.abilityOn) {
     atMods.push(8192);
+    desc.attackerAbility = attacker.ability;
+  } else if (attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) {
+    // pokemoem: M-D 신규 레지드래고 — 용의턱 1.5배(9세대 경로와 같음)
+    atMods.push(6144);
+    desc.attackerAbility = attacker.ability;
+  } else if (attacker.hasAbility('Transistor') && move.hasType('Electric')) {
+    // pokemoem: M-D 신규 레지에레키 — 트랜지스터는 9세대부터 1.3배(5325/4096), 8세대까지 1.5배
+    atMods.push(5325);
     desc.attackerAbility = attacker.ability;
   }
 
