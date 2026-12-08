@@ -619,6 +619,8 @@ export function calculateBasePowerChampions(
     desc.moveBP = basePower;
     desc.attackerItem = attacker.item;
     break;
+  // pokemoem: Reg M-D 레지드래고 — 9세대와 같이 남은 체력 비례(최대 150)
+  case 'Dragon Energy':
   case 'Eruption':
   case 'Water Spout':
     basePower = Math.max(1, Math.floor((150 * attacker.curHP()) / attacker.maxHP()));
@@ -634,6 +636,12 @@ export function calculateBasePowerChampions(
   case 'Triple Axel':
     basePower = hit * 20;
     desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 20;
+    break;
+  // pokemoem: Reg M-D 레지기가스 묵사발 — 9세대와 같이 상대 남은 체력 비례(최대 120). 빠져 있어 위력 0 → 데미지 0 이었다
+  case 'Crush Grip':
+    basePower = 100 * Math.floor((defender.curHP() * 4096) / defender.maxHP());
+    basePower = Math.floor(Math.floor((120 * basePower + 2048 - 1) / 4096) / 100) || 1;
+    desc.moveBP = basePower;
     break;
   case 'Hard Press':
     basePower = 100 * Math.floor((defender.curHP() * 4096) / defender.maxHP());
