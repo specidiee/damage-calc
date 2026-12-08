@@ -980,6 +980,15 @@ export function calculateAtModsChampions(
   if (attacker.hasItem('Light Ball') && attacker.name.includes('Pikachu')) {
     atMods.push(8192);
     desc.attackerItem = attacker.item;
+    // pokemoem: Regulation M-D(2026-12-02) 신규 도구 — 구애머리띠·구애안경 1.5배.
+    // M-C 까지 챔피언스에 없던 도구라 이 경로에 빠져 있었다(덱스에만 넣고 효과가 없었음).
+    // 9세대 경로(gen789.ts calculateAtModsSMSSSV)와 같은 처리 — Z기술·다이맥스 기술엔 안 걸린다.
+  } else if (!move.isZ && !move.isMax &&
+    ((attacker.hasItem('Choice Band') && move.category === 'Physical') ||
+      (attacker.hasItem('Choice Specs') && move.category === 'Special'))
+  ) {
+    atMods.push(6144);
+    desc.attackerItem = attacker.item;
   }
 
   return atMods;
@@ -1067,6 +1076,14 @@ export function calculateDfModsChampions(
   } else if (defender.hasAbility('Fur Coat') && hitsPhysical) {
     dfMods.push(8192);
     desc.defenderAbility = defender.ability;
+  }
+
+  // pokemoem: Regulation M-D(2026-12-02) 신규 도구 — 돌격조끼 특수 방어 1.5배.
+  // 9세대 경로(gen789.ts calculateDfModsSMSSSV)와 같은 처리. 사이코쇼크처럼 방어로 맞는
+  // 특수기(overrideDefensiveStat 'def')는 hitsPhysical 이라 걸리지 않는다.
+  if (!hitsPhysical && defender.hasItem('Assault Vest')) {
+    dfMods.push(6144);
+    desc.defenderItem = defender.item;
   }
 
   return dfMods;
