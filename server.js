@@ -2,7 +2,7 @@ const express = require("express");
 const calc = require("./calc");
 const app = express();
 
-const SERVER_VERSION = "2026-07-30-batch-matchup";
+const SERVER_VERSION = "2026-12-08-md-items"; // 엔진 수치가 바뀌면 올린다 — 앱 매치업 배치(reco inputs_fingerprint)가 이 값으로 캐시를 무효화한다
 const BATCH_MAX_PAIRS = 500;
 
 const PORT = process.env.PORT || 3000;
